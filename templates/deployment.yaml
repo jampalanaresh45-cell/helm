@@ -1,0 +1,28 @@
+apiVersion: apps/v1 
+kind: Deployment
+metadata:
+  name: nginx
+  ########### Replica set labels ###############
+  labels: 
+    purpose: helm-demo
+    project: roboshop
+  
+spec:
+  replicas: {{ .Values.deploymenrt.replicas }}
+  selector:
+  ######### These are used to select pods ##############
+    matchLabels:
+      ## purpose: dp-demo
+      purpose: helm-demo
+      project: roboshop
+### pod definition ########
+
+  template:
+    metadata:
+      labels:
+        purpose: helm-demo
+        project: roboshop
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:{{ .Values.deploymenrt.imageVersion }}
